@@ -35,13 +35,13 @@ var third = new Path.Circle({
 
 var vel = 3;
 var firstDir = new Point(Math.random() - 0.5, Math.random() - 0.5).normalize(
-  vel - 1
+  vel - 1,
 );
 var secondDir = new Point(Math.random() - 0.5, Math.random() - 0.5).normalize(
-  vel - 2
+  vel - 2,
 );
 var thirdDir = new Point(Math.random() - 0.5, Math.random() - 0.5).normalize(
-  vel
+  vel,
 );
 var balls = [first, second, third];
 var dirs = [firstDir, secondDir, thirdDir];

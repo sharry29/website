@@ -6,11 +6,12 @@
   "scripts": {
     "start": "node index.js",
     "test": "ourpropeller_test",
-    "dev": "PORT=4000 node --watch index.js & browser-sync start --config bs-config.js"
+    "dev": "cross-env PORT=4000 node --watch index.js & browser-sync start --config bs-config.js"
   },
   "author": "Harry Smith",
   "license": "ISC",
   "dependencies": {
+    "cross-env": "^7.0.3",
     "d3-fetch": "^1.1.2",
     "fetch": "^1.1.0",
     "node-fetch": "^2.6.0",
@@ -24,6 +25,7 @@
     }
   },
   "devDependencies": {
-    "browser-sync": "^3.0.4"
+    "browser-sync": "^3.0.4",
+    "cross-env": "10.1.0"
   }
 }
