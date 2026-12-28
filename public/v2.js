@@ -15,6 +15,7 @@ const DOODLES = [
 const PIXELS_PER_SECOND = 20;
 const LINGER_MS = 2000; // pause after a doodle is complete
 const GAP_MS = 1000; // pause on the empty canvas between doodles
+const RESIZE_SETTLE_MS = 150; // how long the size must hold before redrawing
 
 const canvas = document.getElementById("toy");
 const ctx = canvas.getContext("2d");
@@ -35,7 +36,19 @@ function resize() {
   canvas.style.height = clientHeight + "px";
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
 }
-new ResizeObserver(resize).observe(canvas.parentElement);
+
+// Resizing a canvas clears it, so doing that on every step of a window drag
+// flickers. Instead, freeze the current picture until the size settles.
+let resizeTimer = null;
+
+new ResizeObserver(() => {
+  if (cssWidth === 0) return resize(); // first call, nothing drawn yet
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    resizeTimer = null;
+    resize();
+  }, RESIZE_SETTLE_MS);
+}).observe(canvas.parentElement);
 
 // --- Loading ----------------------------------------------------------------
 
@@ -157,6 +170,12 @@ async function main() {
 
   let last = performance.now();
   function frame(now) {
+    if (resizeTimer !== null) {
+      last = now;
+      requestAnimationFrame(frame);
+      return;
+    }
+
     // Cap the step so returning to a background tab doesn't jump ahead.
     timer += Math.min(now - last, 250);
     last = now;

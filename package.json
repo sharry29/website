@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "test": "ourpropeller_test",
-    "dev": "cross-env PORT=4000 node --watch index.js & browser-sync start --config bs-config.js"
+    "dev": "cross-env PORT=4000 node --watch index.js & cross-env NODE_OPTIONS=--disable-warning=DEP0060 browser-sync start --config bs-config.js",
+    "google-auth": "node --env-file=.env scripts/google-auth.js"
   },
   "author": "Harry Smith",
   "license": "ISC",
